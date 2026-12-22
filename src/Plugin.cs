@@ -107,8 +107,8 @@ namespace GKBodyDelivery
                 try { _toolbar = Hud.ScreenRectOf(GUIElements.me.hud.toolbar.keyboard.transform); } catch { _toolbar = Rect.zero; }
             }
             if (_toolbar.width < 10) { _slot = Rect.zero; return; }
-            float k = Screen.height / 1080f;
-            float size = Mathf.Round(_toolbar.height * 0.7f), gap = 14 * k;
+            float k = Mathf.Max(1, Mathf.Min(Screen.height / 1080, Screen.width / 1280)); // like the game's HUD: same pixel size up to 1440p
+            Hud.Slots(_toolbar, k, out float size, out float gap);
             _slot = new Rect(_toolbar.x - (_skip + 1) * (gap + size), _toolbar.y + (_toolbar.height - size) / 2f, size, size);
             DrawSlot(k);
             DrawToast(k);
@@ -179,7 +179,7 @@ namespace GKBodyDelivery
             var st = S(Mathf.RoundToInt(12 * k), Parch2, FontStyle.Bold, TextAnchor.MiddleCenter);
             var size = st.CalcSize(new GUIContent(tip));
             var r = new Rect(at.x, at.y, size.x + 16 * k, 24 * k);
-            if (r.x < 4) r.x = 4;
+            r.x = Mathf.Max(4, Mathf.Min(r.x, Screen.width - r.width - 4));
             Fill(r, SlotEdge);
             Fill(Inset(r, 1), Dark);
             GUI.Label(r, tip, st);
